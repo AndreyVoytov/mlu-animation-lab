@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101925">
+  <meta name="description" content="Посмотрите персонажей пяти миров My Little Universe в движении. Выберите героя, замедлите удар, изучите позы и суставы.">
+  <title>Лаборатория анимаций · My Little Universe</title>
+  <link rel="icon" href="golem.png">
+  <link rel="preload" as="image" href="stage.png">
+  <link rel="preload" as="font" href="display.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="lab.css">
+  <script type="module" src="lab.js"></script>
+</head>
+<body>
+  <header>
+    <div class="identity">
+      <img src="planet.png" width="56" height="56" alt="">
+      <div><span class="eyebrow">My Little Universe</span><h1>Лаборатория анимаций</h1></div>
+    </div>
+    <nav aria-label="Выбор мира" id="worlds"></nav>
+    <button id="share" class="quiet" data-icon="link" title="Скопировать ссылку на эту анимацию">Ссылка</button>
+  </header>
+  <main inert>
+    <aside id="drawer" aria-label="Каталог">
+      <div class="roster-head">
+        <button id="toRoster" class="icon" data-icon="back" title="К персонажам" hidden></button>
+        <h2 id="listTitle">Персонажи</h2>
+        <span id="count"></span>
+        <button id="close" class="icon" data-icon="close" title="Закрыть панель"></button>
+      </div>
+      <label id="searchWrap"><span data-icon="search"></span><input id="search" type="search" placeholder="Поиск по всем мирам" aria-label="Поиск по всем мирам" autocomplete="off" maxlength="60"></label>
+      <div class="scroll" id="roster"></div>
+      <div class="scroll" id="layers" hidden></div>
+      <button id="resetParts" class="quiet" data-icon="undo" hidden>Показать все части</button>
+    </aside>
+    <div id="veil" hidden></div>
+    <section id="viewer" aria-label="Предпросмотр">
+      <div id="scene" class="scenic">
+        <canvas id="character" role="img" aria-label="Анимация персонажа"></canvas>
+        <div class="scene-top">
+          <div class="title-block">
+            <div id="location"></div>
+            <h2 id="actorName" aria-live="polite">Загрузка…</h2>
+          </div>
+          <div class="scene-actions">
+            <button class="glass" id="bones" data-icon="bones" aria-pressed="false" title="Суставы и связи (B)">Суставы</button>
+            <button class="glass" id="parts" data-icon="layers" aria-pressed="false" title="Разобрать персонажа по слоям">Части <span id="partCount"></span></button>
+          </div>
+        </div>
+        <div class="scene-bottom">
+          <div class="zoom glass">
+            <button class="icon" id="smaller" data-icon="minus" title="Уменьшить (−)"></button>
+            <button id="actual" title="Сбросить масштаб и положение (0)">100%</button>
+            <button class="icon" id="bigger" data-icon="plus" title="Увеличить (+)"></button>
+          </div>
+          <button class="glass icon" id="flip" data-icon="flip" aria-pressed="false" title="Отразить (F)"></button>
+          <button class="glass icon" id="backdrop" data-icon="grid" aria-pressed="false" title="Сетка и точки опоры (G)"></button>
+          <button class="glass icon" id="expand" data-icon="expand" title="На весь экран"></button>
+        </div>
+        <div id="message" role="status" hidden></div>
+      </div>
+      <div class="controls">
+        <div class="mode-row">
+          <button id="pick" data-icon="group" title="Открыть список персонажей"></button>
+          <div id="clips" role="group" aria-label="Анимации"></div>
+        </div>
+        <div class="transport">
+          <div class="buttons">
+            <button class="icon" id="prevFrame" data-icon="prev" title="На кадр назад (←)"></button>
+            <button class="icon" id="toggle" data-icon="pause" title="Пауза (пробел)"></button>
+            <button class="icon" id="nextFrame" data-icon="next" title="На кадр вперёд (→)"></button>
+          </div>
+          <div class="timeline">
+            <div id="scrubber">
+              <div id="ruler"></div>
+              <div class="rail"><div id="progress"></div></div>
+              <input type="range" id="time" aria-label="Позиция в анимации" min="0" max="10000" value="0" step="1">
+              <button id="impact" title="Показать момент удара" hidden>Удар</button>
+            </div>
+            <div class="time-labels"><output id="current" for="time">0,00 с</output><span id="end"></span></div>
+          </div>
+          <div class="options">
+            <button class="icon" id="repeat" data-icon="loop" aria-pressed="true" title="Зациклить (L)"></button>
+            <label class="speed">
+              <select id="speed" aria-label="Скорость воспроизведения">
+                <option value=".1">0,1×</option><option value=".25">0,25×</option><option value=".5">0,5×</option>
+                <option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option>
+              </select>
+              <i data-icon="down"></i>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <noscript>Включите JavaScript для просмотра анимаций.</noscript>
+</body>
+</html>
